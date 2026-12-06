@@ -576,6 +576,43 @@ export const alerts = [
     coords: { lat: 19.0270, lng: 72.8180 },
     speed: 65,
   },
+  {
+    id: 'ALT-011',
+    type: 'Emergency Vehicle Route Request',
+    severity: 'Critical',
+    status: 'Active',
+    vehicleId: 'EV-901',
+    vehiclePlate: 'MH 01 AM 9911',
+    plate: 'MH 01 AM 9911',
+    vehicleType: 'Emergency Cardiac Ambulance',
+    cameraId: 'CAM-002',
+    cameraName: 'Sion Circle Junction',
+    location: 'Sion Circle Junction Approach, Central Corridor',
+    timestamp: '2026-09-07T06:14:00Z',
+    description: 'Active emergency cardiac response transit. Fast-track green corridor route clearance requested to KEM Hospital Trauma Center.',
+    message: 'Emergency Ambulance MH 01 AM 9911 inbound at Sion Circle',
+    coords: { lat: 19.0390, lng: 72.8619 },
+    speed: 72,
+    destination: 'KEM Hospital Trauma Center, Parel',
+  },
+  {
+    id: 'ALT-012',
+    type: 'Major Road Blockage / Public Advisory',
+    severity: 'High',
+    status: 'Active',
+    vehicleId: null,
+    vehiclePlate: null,
+    plate: null,
+    eventId: 'EVT-101',
+    cameraId: 'CAM-001',
+    cameraName: 'Bandra-Worli Sea Link Toll',
+    location: 'Dr. Annie Besant Road & Worli Naka, Mumbai West',
+    timestamp: '2026-09-07T06:15:00Z',
+    description: 'Scheduled political rally & assembly causing heavy corridor merge bottleneck. Pre-emptive detour advisory recommended for approaching motorists.',
+    message: 'Political Rally: Heavy congestion ahead at Dr. Annie Besant Road',
+    coords: { lat: 19.0270, lng: 72.8180 },
+    speed: null,
+  },
 ]
 
 // ─── Traffic Data ─────────────────────────────────────────────────────────────
@@ -1009,4 +1046,373 @@ export const analyticsKPIs = [
   },
 ]
 
+// ─── Maintenance Operators ───────────────────────────────────────────────────
+export const maintenanceOperators = [
+  {
+    id: 'OP-01',
+    name: 'Rahul Sharma',
+    role: 'Senior Field Telecom Engineer',
+    phone: '+91 98201 44521',
+    status: 'Available',
+    location: 'Navi Mumbai South - Sector 15',
+    coords: { lat: 19.0220, lng: 73.0180 },
+    distanceKm: 2.1,
+    activeTasks: 0,
+    specialty: 'Fiber Optics & Node Telemetry',
+    rating: '4.9/5.0',
+    badgeColor: 'emerald',
+  },
+  {
+    id: 'OP-02',
+    name: 'Amit Patel',
+    role: 'Hardware & Sensor Specialist',
+    phone: '+91 98334 11209',
+    status: 'On Field',
+    location: 'Central Corridor - Sion East',
+    coords: { lat: 19.0410, lng: 72.8650 },
+    distanceKm: 6.8,
+    activeTasks: 1,
+    specialty: 'PTZ Sensors & Power Systems',
+    rating: '4.8/5.0',
+    badgeColor: 'amber',
+  },
+  {
+    id: 'OP-03',
+    name: 'Priya Desai',
+    role: 'Network Operations Technician',
+    phone: '+91 98190 77634',
+    status: 'Available',
+    location: 'Mumbai West - Bandra Reclamation',
+    coords: { lat: 19.0300, lng: 72.8250 },
+    distanceKm: 11.4,
+    activeTasks: 0,
+    specialty: 'Optical Switch & Edge Gateway',
+    rating: '4.9/5.0',
+    badgeColor: 'emerald',
+  },
+]
 
+// ─── Police Stations Fleet ──────────────────────────────────────────────────
+export const policeStations = [
+  {
+    id: 'PS-01',
+    name: 'Sion Police Station',
+    zone: 'Central Zone',
+    location: 'Sion Circle West, Mumbai',
+    distanceKm: 0.8,
+    phone: '+91 22 2407 1234',
+    officerOnDuty: 'Inspector S. K. Kadam',
+    assignedZone: 'Central Corridor',
+  },
+  {
+    id: 'PS-02',
+    name: 'Worli Police Station',
+    zone: 'South Zone',
+    location: 'Dr. Annie Besant Rd, Worli',
+    distanceKm: 1.4,
+    phone: '+91 22 2493 5678',
+    officerOnDuty: 'Inspector V. R. Pawar',
+    assignedZone: 'Mumbai West',
+  },
+  {
+    id: 'PS-03',
+    name: 'Vashi Police Station',
+    zone: 'Navi Mumbai Zone',
+    location: 'Sector 17, Vashi, Navi Mumbai',
+    distanceKm: 1.1,
+    phone: '+91 22 2789 9012',
+    officerOnDuty: 'Inspector A. M. Shinde',
+    assignedZone: 'Navi Mumbai Entry',
+  },
+  {
+    id: 'PS-04',
+    name: 'Marine Drive Police Station',
+    zone: 'South Mumbai Zone',
+    location: 'Dinshaw Vacha Rd, Churchgate',
+    distanceKm: 0.9,
+    phone: '+91 22 2281 3344',
+    officerOnDuty: 'Inspector M. N. More',
+    assignedZone: 'South Mumbai',
+  },
+]
+
+// ─── Public Traffic Events ──────────────────────────────────────────────────
+// ─── Public Traffic Events ──────────────────────────────────────────────────
+export const publicTrafficEvents = [
+  {
+    id: 'EVT-101',
+    title: 'Political Rally & Procession',
+    category: 'Political Rally',
+    severity: 'High',
+    affectedRoad: 'Dr. Annie Besant Road & Worli Naka',
+    zone: 'Mumbai West',
+    expectedDuration: '45 mins',
+    expectedImpact: 'Heavy congestion expected',
+    etaWarningMinutes: 8,
+    warningMessage: 'Traffic advisory: Heavy congestion expected ahead in 8 minutes. Please follow recommended detour.',
+    alternateRoute: 'Worli Seaface Road → Senapati Bapat Marg → Tulsi Pipe Road',
+    alternateRouteSteps: ['Worli Seaface Road', 'Senapati Bapat Marg', 'Tulsi Pipe Road'],
+    alternateRouteTime: '14 min (saves 22 min)',
+    affectedTravelersCount: 340,
+    targetAudience: 'Commuters approaching affected zone (340 vehicles)',
+  },
+  {
+    id: 'EVT-102',
+    title: 'Multi-Vehicle Collision Blockage',
+    category: 'Accident',
+    severity: 'Critical',
+    affectedRoad: 'Eastern Freeway Chembur Exit Ramp',
+    zone: 'Mumbai East',
+    expectedDuration: '60 mins',
+    expectedImpact: 'Severe blockage expected',
+    etaWarningMinutes: 6,
+    warningMessage: 'Traffic advisory: Multi-vehicle accident ahead in 6 minutes. Exit ramp blocked.',
+    alternateRoute: 'Sion-Trombay Road → Ghatkopar-Mankhurd Link Road → LBS Marg',
+    alternateRouteSteps: ['Sion-Trombay Road', 'Ghatkopar-Mankhurd Link Road', 'LBS Marg'],
+    alternateRouteTime: '18 min (saves 35 min)',
+    affectedTravelersCount: 512,
+    targetAudience: 'Commuters approaching affected zone (512 vehicles)',
+  },
+  {
+    id: 'EVT-103',
+    title: 'Chemical Tanker Oil Spill',
+    category: 'Oil Spill',
+    severity: 'Critical',
+    affectedRoad: 'Vashi Bridge Inbound Expressway Lane 2 & 3',
+    zone: 'Navi Mumbai Entry',
+    expectedDuration: '90 mins',
+    expectedImpact: 'Hazardous lane closure',
+    etaWarningMinutes: 10,
+    warningMessage: 'Traffic advisory: Hazardous oil spill & lane closure ahead in 10 minutes. Reduce speed.',
+    alternateRoute: 'Airoli Bridge Corridor → Thane-Belapur Expressway → Mulund Check Naka',
+    alternateRouteSteps: ['Airoli Bridge Corridor', 'Thane-Belapur Expressway', 'Mulund Check Naka'],
+    alternateRouteTime: '22 min (saves 40 min)',
+    affectedTravelersCount: 780,
+    targetAudience: 'Commuters approaching affected zone (780 vehicles)',
+  },
+  {
+    id: 'EVT-104',
+    title: 'Water Main Burst & Road Blockage',
+    category: 'Road Blockage',
+    severity: 'High',
+    affectedRoad: 'Sion Circle Southbound Underpass',
+    zone: 'Central Corridor',
+    expectedDuration: '120 mins',
+    expectedImpact: 'Underpass inundation & closure',
+    etaWarningMinutes: 5,
+    warningMessage: 'Traffic advisory: Underpass road blockage ahead in 5 minutes. Diversion in effect.',
+    alternateRoute: 'Bhaudaji Road Flyover → King\'s Circle Bypass → Tilak Hospital Marg',
+    alternateRouteSteps: ['Bhaudaji Road Flyover', 'King\'s Circle Bypass', 'Tilak Hospital Marg'],
+    alternateRouteTime: '11 min (saves 19 min)',
+    affectedTravelersCount: 425,
+    targetAudience: 'Commuters approaching affected zone (425 vehicles)',
+  },
+  {
+    id: 'EVT-105',
+    title: 'Peak-Hour Gridlock & Bottleneck',
+    category: 'Major Congestion',
+    severity: 'High',
+    affectedRoad: 'Marine Drive & Nariman Point Corridor',
+    zone: 'South Mumbai',
+    expectedDuration: '50 mins',
+    expectedImpact: 'Severe merge bottleneck',
+    etaWarningMinutes: 7,
+    warningMessage: 'Traffic advisory: Major congestion and gridlock expected ahead in 7 minutes.',
+    alternateRoute: 'Maharshi Karve Road → Madame Cama Marg → Cuffe Parade Freeway',
+    alternateRouteSteps: ['Maharshi Karve Road', 'Madame Cama Marg', 'Cuffe Parade Freeway'],
+    alternateRouteTime: '15 min (saves 25 min)',
+    affectedTravelersCount: 620,
+    targetAudience: 'Commuters approaching affected zone (620 vehicles)',
+  },
+]
+
+// Helper to find nearest police station by camera or location
+export const getNearestPoliceStation = (locationOrCamera) => {
+  const str = String(locationOrCamera || '').toLowerCase()
+  if (str.includes('sion') || str.includes('cam-002')) return policeStations[0]
+  if (str.includes('worli') || str.includes('bandra') || str.includes('cam-001')) return policeStations[1]
+  if (str.includes('vashi') || str.includes('palm beach') || str.includes('cam-003') || str.includes('cam-004')) return policeStations[2]
+  if (str.includes('marine drive') || str.includes('cam-006')) return policeStations[3]
+  return policeStations[0]
+}
+
+// ─── Alert Action & Prevention Recommendation Logic ─────────────────────────
+export const getAlertRecommendation = (alert) => {
+  if (!alert) return null
+
+  const alertType = (alert.type || '').toLowerCase()
+  const cameraId = alert.cameraId || 'CAM-00X'
+  const location = alert.location || 'Corridor Grid'
+  const plate = alert.vehiclePlate || alert.plate || 'MH 04 BT 9876'
+  const timeStr = alert.timestamp 
+    ? new Date(alert.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+    : '14:32'
+
+  // 1. Emergency Vehicle Route Recommendation (Feature 4)
+  if (
+    alertType.includes('emergency vehicle') || 
+    alertType.includes('ambulance') || 
+    alertType.includes('green corridor') ||
+    alert.vehicleType?.toLowerCase().includes('ambulance')
+  ) {
+    return {
+      category: 'emergency_route',
+      recommendation: 'Approve Emergency Green Corridor Route',
+      recommendationDetail: 'Emergency vehicle detected in transit. Automated downstream signal synchronization and low-congestion routing recommended.',
+      vehiclePlate: plate,
+      vehicleType: alert.vehicleType || 'Ambulance A-01',
+      currentLocation: location,
+      destination: alert.destination || 'City Hospital / KEM Trauma Center',
+      recommendedRoute: 'Road A (Eastern Freeway Ramp) → Road B (P D\'Mello Bypass) → Road C (Acharya Donde Marg)',
+      routeSteps: ['Road A (Eastern Freeway Ramp)', 'Road B (P D\'Mello Bypass)', 'Road C (Acharya Donde Marg)'],
+      estimatedTime: '12 min',
+      standardTime: '28 min',
+      timeSaved: '16 min saved',
+      congestionLevel: 'Low',
+      actionLabel: 'Approve Route Recommendation',
+      actionType: 'emergency_route_approval',
+      confirmationMessage: '✓ Emergency route recommendation approved',
+    }
+  }
+
+  // 2. Public Traffic Advisory (Feature 1 & Feature 2)
+  if (
+    alertType.includes('public advisory') || 
+    alertType.includes('blockage') || 
+    alertType.includes('rally') || 
+    alertType.includes('oil spill') || 
+    alertType.includes('accident') ||
+    alert.eventId
+  ) {
+    const event = publicTrafficEvents.find(e => e.id === alert.eventId) || publicTrafficEvents[0]
+    return {
+      category: 'public_advisory',
+      recommendation: 'Send Public Advisory & Recommended Alternate Route',
+      recommendationDetail: `${event.title} causing traffic disruption on ${event.affectedRoad}. Warn approaching commuters before they reach the affected area.`,
+      eventTitle: event.title,
+      eventCategory: event.category,
+      affectedRoad: event.affectedRoad,
+      expectedImpact: event.expectedImpact,
+      expectedDuration: event.expectedDuration,
+      etaWarningMinutes: event.etaWarningMinutes,
+      warningMessage: event.warningMessage,
+      alternateRoute: event.alternateRoute,
+      alternateRouteSteps: event.alternateRouteSteps,
+      alternateRouteTime: event.alternateRouteTime,
+      affectedTravelersCount: event.affectedTravelersCount,
+      targetAudience: event.targetAudience,
+      actionLabel: 'Send Public Advisory',
+      actionType: 'public_advisory_broadcast',
+      confirmationMessage: '✓ Public advisory published',
+    }
+  }
+
+  // 3. Police Escalation: Suspected Vehicle / Blacklisted / Unusual Route Anomaly (Feature 3)
+  if (
+    alertType.includes('suspicious') || 
+    alertType.includes('suspected') || 
+    alertType.includes('stolen') || 
+    alertType.includes('blacklisted') || 
+    alertType.includes('unusual') || 
+    alertType.includes('route anomaly') || 
+    alertType.includes('flagged')
+  ) {
+    const station = getNearestPoliceStation(alert.location || alert.cameraId)
+    const reasonText = alert.description || alert.message || 'Unusual route movement'
+    return {
+      category: 'police_escalation',
+      recommendation: 'Send Incident Report to Nearest Police Station',
+      recommendationDetail: `Automated ANPR match confirmed target with suspicious/unusual movement near ${cameraId}. Rapid law-enforcement intercept recommended.`,
+      vehiclePlate: plate,
+      lastSeen: `Camera ${cameraId} · ${location}`,
+      time: timeStr,
+      reason: reasonText,
+      nearestPoliceStation: station,
+      prefilledPoliceMessage: `Suspected vehicle ${plate} detected near Camera ${cameraId}. Unusual route movement identified. Last detected at ${timeStr}. Please review and take appropriate action.`,
+      actionLabel: 'Send to Police Station',
+      actionType: 'police_escalation',
+      confirmationMessage: '✓ Incident sent successfully',
+    }
+  }
+
+  // 4. Camera Offline / Hardware Maintenance
+  if (
+    alertType.includes('camera offline') || 
+    alertType.includes('camera warning') || 
+    alertType.includes('signal dropped') || 
+    alertType.includes('latency')
+  ) {
+    const availableOperators = maintenanceOperators.filter(op => op.status === 'Available')
+    const recommendedOp = availableOperators.length > 0
+      ? availableOperators.reduce((prev, curr) => (curr.distanceKm < prev.distanceKm ? curr : prev), availableOperators[0])
+      : maintenanceOperators[0]
+
+    return {
+      category: 'maintenance',
+      recommendation: 'Assign Field Maintenance Technician',
+      recommendationDetail: `ASTRIX detected optical link drop and heartbeat timeout on sensor node ${cameraId}. Immediate field inspection recommended to restore telemetry feeds.`,
+      recommendedOperator: recommendedOp,
+      recommendationReason: `Available and closest to the affected camera (${recommendedOp.distanceKm} km away in ${recommendedOp.location}).`,
+      prefilledMessage: `Camera ${cameraId} is offline at ${location}. Please inspect optical feed, check power supply, and restore the camera.`,
+      actionLabel: 'Send to Operator',
+      actionType: 'dispatch_maintenance',
+      confirmationMessage: `Message sent to ${recommendedOp.name}. Maintenance dispatch ticket logged.`,
+    }
+  }
+
+  // 5. Heavy Congestion / Traffic Density Spike
+  if (alertType.includes('congestion') || alertType.includes('density spike') || alertType.includes('traffic density')) {
+    return {
+      category: 'traffic_management',
+      recommendation: 'Divert traffic to an alternate route.',
+      recommendationDetail: 'Traffic density is increasing and average corridor speed is falling below 20 km/h. Divert inbound vehicular flow to relieve merge bottlenecks.',
+      preventionAction: 'Apply Traffic Diversion',
+      actionLabel: 'Apply Traffic Diversion',
+      actionType: 'traffic_diversion',
+      secondaryAction: {
+        label: 'Increase Green-Light Duration (+20s)',
+        actionType: 'signal_timing',
+        detail: 'Recommended traffic-management action for inbound corridor signal cycle.',
+        confirmationMessage: 'Green-light duration advisory (+20s) broadcast to corridor controller.',
+      },
+      confirmationMessage: 'Traffic diversion recommendation applied. Electronic VMS gantries updated and dynamic routing advisory published.',
+    }
+  }
+
+  // 6. Overspeed Detection
+  if (alertType.includes('overspeed') || alertType.includes('speed violation')) {
+    return {
+      category: 'enforcement',
+      recommendation: 'Issue Automated Speed Advisory & Notify Downstream Checkpoint',
+      recommendationDetail: `Vehicle recorded at ${alert.speed ? alert.speed + ' km/h' : 'excessive velocity'}. Transmit automated speed violation log and alert downstream checkpoint post.`,
+      preventionAction: 'Notify Downstream Checkpoint',
+      actionLabel: 'Notify Downstream Checkpoint',
+      actionType: 'checkpoint_advisory',
+      confirmationMessage: 'Downstream toll post and PCR unit alerted with target vehicle telemetry and speed record.',
+    }
+  }
+
+  // 7. Wrong-Way Driving
+  if (alertType.includes('wrong-way') || alertType.includes('wrong way')) {
+    return {
+      category: 'safety_emergency',
+      recommendation: 'Activate Overhead Hazard Warning & Alert Emergency Response',
+      recommendationDetail: 'Immediate collision hazard detected on transit corridor approach. Flash emergency warning gantries and notify local traffic control.',
+      preventionAction: 'Activate Emergency Hazard Warning',
+      actionLabel: 'Activate Hazard Warning',
+      actionType: 'hazard_warning',
+      confirmationMessage: 'Emergency hazard advisory activated on overhead variable message signs. Traffic control alerted.',
+    }
+  }
+
+  // Fallback / General Alert
+  return {
+    category: 'general',
+    recommendation: 'Apply Automated Corridor Safety Protocol',
+    recommendationDetail: 'Incident event requires standard verification and notification to corridor dispatch.',
+    preventionAction: 'Apply Recommendation',
+    actionLabel: 'Apply Recommendation',
+    actionType: 'general_recommendation',
+    confirmationMessage: 'Incident prevention protocol successfully applied.',
+  }
+}

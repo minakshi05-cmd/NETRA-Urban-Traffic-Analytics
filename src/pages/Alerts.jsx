@@ -29,6 +29,20 @@ export default function Alerts() {
     }))
   }
 
+  // Action / Prevention application handler
+  const handleApplyAction = (alertId, actionRecord) => {
+    setAlertList(prev => prev.map(a => {
+      if (a.id === alertId) {
+        const updated = { ...a, appliedAction: actionRecord }
+        if (selectedAlert?.id === alertId) {
+          setSelectedAlert(updated)
+        }
+        return updated
+      }
+      return a
+    }))
+  }
+
   // Clear all filters
   const handleClearFilters = () => {
     setSearchQuery('')
@@ -149,6 +163,7 @@ export default function Alerts() {
             alert={selectedAlert}
             onClose={() => setSelectedAlert(null)}
             onStatusChange={handleStatusChange}
+            onApplyAction={handleApplyAction}
           />
         )}
 

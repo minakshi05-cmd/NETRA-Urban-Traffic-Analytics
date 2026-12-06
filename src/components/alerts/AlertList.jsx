@@ -10,7 +10,8 @@ import {
   Radio, 
   RotateCcw,
   Search,
-  FilterX
+  FilterX,
+  Sparkles
 } from 'lucide-react'
 
 const SEVERITY_CONFIG = {
@@ -148,7 +149,15 @@ export default function AlertList({
 
                   {/* Alert Type */}
                   <td className="p-3.5 font-bold text-white">
-                    <div>{alert.type}</div>
+                    <div className="flex items-center gap-2">
+                      <span>{alert.type}</span>
+                      {alert.appliedAction && (
+                        <span className="inline-flex items-center gap-1 text-[9px] font-mono font-bold uppercase px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+                          <CheckCircle2 size={10} />
+                          <span>Action Applied</span>
+                        </span>
+                      )}
+                    </div>
                     <div className="text-[10px] font-mono text-slate-400 font-normal">{alert.id}</div>
                   </td>
 
@@ -236,8 +245,14 @@ export default function AlertList({
                       {alert.status}
                     </span>
                   </div>
-                  <h4 className="text-sm font-bold text-white">
-                    {alert.type}
+                  <h4 className="text-sm font-bold text-white flex items-center gap-2 flex-wrap">
+                    <span>{alert.type}</span>
+                    {alert.appliedAction && (
+                      <span className="inline-flex items-center gap-1 text-[9px] font-mono font-bold uppercase px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+                        <CheckCircle2 size={10} />
+                        <span>Action Applied</span>
+                      </span>
+                    )}
                   </h4>
                   <span className="text-[10px] font-mono text-slate-500">{alert.id}</span>
                 </div>

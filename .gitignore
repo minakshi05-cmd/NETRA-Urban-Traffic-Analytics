@@ -22,3 +22,20 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Build and dependency folders
+node_modules/
+dist/
+
+# Nested repositories and duplicate project
+NETRA/
+netra-frontend/
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# OS files
+.DS_Store
+Thumbs.db

@@ -1,4 +1,6 @@
+import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import AlertActionRecommendation from './AlertActionRecommendation'
 import { 
   X, 
   ShieldAlert, 
@@ -14,11 +16,16 @@ import {
   Gauge, 
   Info,
   ExternalLink,
-  ShieldCheck
+  ShieldCheck,
+  ChevronDown,
+  Layers,
+  Activity,
+  AlertCircle
 } from 'lucide-react'
 
-export default function AlertDetails({ alert, onClose, onStatusChange }) {
+export default function AlertDetails({ alert, onClose, onStatusChange, onApplyAction }) {
   const navigate = useNavigate()
+  const [showTechnicalDetails, setShowTechnicalDetails] = useState(false)
 
   if (!alert) return null
 
@@ -29,6 +36,11 @@ export default function AlertDetails({ alert, onClose, onStatusChange }) {
     if (!isoString) return 'N/A'
     const d = new Date(isoString)
     return `${d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })} IST (${d.toLocaleDateString([], { day: '2-digit', month: 'short' })})`
+  }
+
+  const getRelativeTime = (isoString) => {
+    if (!isoString) return 'Just now'
+    return '2 min ago'
   }
 
   const handleViewVehicle = () => {
@@ -46,14 +58,14 @@ export default function AlertDetails({ alert, onClose, onStatusChange }) {
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-xs animate-fade-in">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-xs animate-fade-in font-sans">
       {/* Modal Card */}
       <div 
-        className="bg-[#091022] border border-slate-800 rounded-2xl w-full max-w-2xl overflow-hidden shadow-2xl space-y-0 relative text-slate-100 font-sans"
+        className="bg-[#091022] border border-slate-800 rounded-2xl w-full max-w-3xl max-h-[92vh] overflow-hidden shadow-2xl flex flex-col relative text-slate-100"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Top Header Bar */}
-        <div className="p-5 bg-[#070c18] border-b border-slate-800 flex items-center justify-between gap-3">
+        {/* ── 1. Top Header Bar ── */}
+        <div className="p-4 sm:p-5 bg-[#070c18] border-b border-slate-800 flex items-center justify-between gap-3 shrink-0">
           <div className="flex items-center gap-3">
             <div className={`p-2.5 rounded-xl border ${
               severityLower === 'critical' ? 'bg-rose-500/15 text-rose-400 border-rose-500/30' :
@@ -98,133 +110,206 @@ export default function AlertDetails({ alert, onClose, onStatusChange }) {
           </button>
         </div>
 
-        {/* Modal Body */}
-        <div className="p-5 sm:p-6 space-y-5 max-h-[calc(85vh-140px)] overflow-y-auto custom-scrollbar">
-          {/* Description Callout */}
-          <div className="bg-[#060a14] border border-slate-800/90 rounded-xl p-4 space-y-1.5">
-            <span className="text-[10px] uppercase font-mono font-bold tracking-wider text-slate-400 flex items-center gap-1.5">
-              <Info size={13} className="text-cyan-400" />
-              Incident Narrative
-            </span>
-            <p className="text-sm text-slate-200 font-sans leading-relaxed">
-              {alert.description || alert.message}
-            </p>
-          </div>
-
-          {/* Key Parameters Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 font-mono text-xs">
-            {/* Vehicle Card (if applicable) */}
-            <div className="bg-[#070c18] border border-slate-800/90 rounded-xl p-3.5 flex flex-col justify-between">
-              <div className="flex items-center gap-2 text-slate-400 text-xs mb-1.5">
-                <Car size={14} className="text-cyan-400" />
-                <span className="text-[11px] uppercase font-semibold">Target Vehicle</span>
-              </div>
-              {alert.vehiclePlate || alert.plate ? (
-                <div>
-                  <div className="inline-flex items-center rounded-md border border-slate-600 bg-slate-950 text-xs font-bold text-white px-2 py-0.5 mb-1">
-                    <span className="bg-cyan-600 text-slate-950 text-[9px] px-1 py-0.5 mr-1.5 rounded-xs font-black">IND</span>
-                    {alert.vehiclePlate || alert.plate}
-                  </div>
-                  <div className="text-[10px] text-slate-500">ID: {alert.vehicleId || 'Correlated Target'}</div>
-                </div>
-              ) : (
-                <div className="text-slate-500 text-xs italic py-1">
-                  Non-vehicular / Camera Grid Incident
-                </div>
-              )}
+        {/* ── 2. Modal Body (Scrollable) ── */}
+        <div className="p-4 sm:p-6 space-y-4 overflow-y-auto custom-scrollbar flex-1">
+          
+          {/* ── PRIORITY 5-POINT OPERATOR SUMMARY (Feature 3) ── */}
+          <div className="bg-[#050b16] border border-slate-800/90 rounded-xl p-4 space-y-3 font-mono">
+            <div className="flex items-center justify-between pb-2 border-b border-slate-800/80">
+              <span className="text-[10px] uppercase font-bold tracking-wider text-cyan-400 flex items-center gap-1.5">
+                <Activity size={13} />
+                Operator Quick Assessment
+              </span>
+              <span className="text-[10px] text-slate-500">Live Surveillance Feed</span>
             </div>
 
-            {/* Camera Sensor Card */}
-            <div className="bg-[#070c18] border border-slate-800/90 rounded-xl p-3.5 flex flex-col justify-between">
-              <div className="flex items-center gap-2 text-slate-400 text-xs mb-1.5">
-                <Video size={14} className="text-amber-400" />
-                <span className="text-[11px] uppercase font-semibold">Optical Sensor Node</span>
-              </div>
-              <div>
-                <div className="text-sm font-bold text-white">
-                  {alert.cameraId || 'Unspecified'}
-                </div>
-                <div className="text-[11px] text-slate-400 truncate">
-                  {alert.cameraName || 'Surveillance Node'}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              {/* 1. What Happened */}
+              <div className="space-y-0.5">
+                <span className="text-[10px] uppercase font-bold text-slate-400">1. What happened?</span>
+                <div className="font-bold text-white flex items-center gap-1.5 text-sm">
+                  <AlertCircle size={14} className="text-rose-400" />
+                  <span>{alert.type}</span>
                 </div>
               </div>
-            </div>
 
-            {/* Location Card */}
-            <div className="bg-[#070c18] border border-slate-800/90 rounded-xl p-3.5 flex flex-col justify-between">
-              <div className="flex items-center gap-2 text-slate-400 text-xs mb-1.5">
-                <MapPin size={14} className="text-rose-400" />
-                <span className="text-[11px] uppercase font-semibold">Corridor Location</span>
-              </div>
-              <div>
-                <div className="text-xs font-bold text-slate-200">
-                  {alert.location || 'Mumbai MMR Grid'}
+              {/* 2. Where */}
+              <div className="space-y-0.5">
+                <span className="text-[10px] uppercase font-bold text-slate-400">2. Where?</span>
+                <div className="font-bold text-cyan-300 flex items-center gap-1.5 text-xs">
+                  <MapPin size={13} className="text-cyan-400" />
+                  <span className="truncate">{alert.cameraId} · {alert.location || 'Corridor Grid'}</span>
                 </div>
-                {alert.coords && (
-                  <div className="text-[10px] text-cyan-400 mt-0.5">
-                    {alert.coords.lat.toFixed(4)}° N, {alert.coords.lng.toFixed(4)}° E
-                  </div>
-                )}
               </div>
-            </div>
 
-            {/* Timestamp & Speed */}
-            <div className="bg-[#070c18] border border-slate-800/90 rounded-xl p-3.5 flex flex-col justify-between">
-              <div className="flex items-center gap-2 text-slate-400 text-xs mb-1.5">
-                <Clock size={14} className="text-emerald-400" />
-                <span className="text-[11px] uppercase font-semibold">Detection Timestamp</span>
-              </div>
-              <div>
-                <div className="text-xs font-bold text-slate-200">
-                  {formatTimestamp(alert.timestamp)}
+              {/* 3. When */}
+              <div className="space-y-0.5">
+                <span className="text-[10px] uppercase font-bold text-slate-400">3. When?</span>
+                <div className="font-bold text-slate-200 flex items-center gap-1.5 text-xs">
+                  <Clock size={13} className="text-emerald-400" />
+                  <span>{formatTimestamp(alert.timestamp).split('IST')[0]} IST · <span className="text-emerald-400">{getRelativeTime(alert.timestamp)}</span></span>
                 </div>
-                {alert.speed && (
-                  <div className="text-[10px] text-rose-400 font-bold mt-0.5">
-                    Logged Speed: {alert.speed} km/h
-                  </div>
-                )}
+              </div>
+
+              {/* 4. Why is it important */}
+              <div className="space-y-0.5">
+                <span className="text-[10px] uppercase font-bold text-slate-400">4. Why is it important?</span>
+                <div className="font-bold text-amber-300 text-xs truncate">
+                  {alert.description || alert.message || 'Corridor anomaly detected'}
+                </div>
               </div>
             </div>
           </div>
 
-          {/* Quick Vehicle Actions (Only shown if vehiclePlate exists) */}
-          {(alert.vehiclePlate || alert.plate) && (
-            <div className="bg-[#070c18] border border-cyan-500/30 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div>
-                <span className="text-xs font-bold text-cyan-300 font-mono uppercase tracking-wider flex items-center gap-1.5">
-                  <Navigation size={13} />
-                  Vehicle Intelligence Integration
-                </span>
-                <p className="text-[11px] text-slate-400 font-sans mt-0.5">
-                  Inspect full ANPR profile or correlate trajectory movement
-                </p>
-              </div>
+          {/* ── 3. ASTRIX AI Recommendation & Prevention Action ── */}
+          <AlertActionRecommendation 
+            alert={alert} 
+            onApplyAction={onApplyAction}
+            onStatusChange={onStatusChange}
+          />
 
-              <div className="flex items-center gap-2 font-mono text-xs">
-                <button
-                  type="button"
-                  onClick={handleViewVehicle}
-                  className="px-3 py-2 rounded-lg bg-cyan-600/20 hover:bg-cyan-600/30 text-cyan-300 border border-cyan-500/40 transition-colors cursor-pointer font-bold flex items-center gap-1.5 shadow-xs"
-                >
-                  <Car size={13} />
-                  <span>View Vehicle</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={handleViewTrajectory}
-                  className="px-3.5 py-2 rounded-lg bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-bold transition-all cursor-pointer flex items-center gap-1.5 shadow-md shadow-cyan-600/20"
-                >
-                  <Navigation size={13} />
-                  <span>View Trajectory</span>
-                  <ChevronRight size={13} />
-                </button>
+          {/* ── 4. Expandable Technical Telemetry Accordion (Feature 3) ── */}
+          <div className="border border-slate-800 rounded-xl overflow-hidden bg-[#060a14]">
+            <button
+              type="button"
+              onClick={() => setShowTechnicalDetails(!showTechnicalDetails)}
+              className="w-full p-3.5 bg-[#070c18] hover:bg-[#0c1428] text-left font-mono text-xs font-bold text-slate-300 hover:text-cyan-300 transition-colors flex items-center justify-between cursor-pointer"
+            >
+              <div className="flex items-center gap-2">
+                <Layers size={14} className="text-cyan-400" />
+                <span>{showTechnicalDetails ? 'Hide Detailed Telemetry & Sensor Diagnostics' : 'View Full Technical Telemetry & Grid Coordinates'}</span>
               </div>
-            </div>
-          )}
+              <ChevronDown size={14} className={showTechnicalDetails ? 'rotate-180 transition-transform' : 'transition-transform'} />
+            </button>
+
+            {showTechnicalDetails && (
+              <div className="p-4 space-y-4 border-t border-slate-800 animate-fade-in">
+                {/* Full Incident Narrative */}
+                <div className="bg-[#050b16] border border-slate-800 rounded-lg p-3 space-y-1">
+                  <span className="text-[10px] uppercase font-mono font-bold tracking-wider text-slate-400 flex items-center gap-1.5">
+                    <Info size={12} className="text-cyan-400" />
+                    Full Incident Narrative
+                  </span>
+                  <p className="text-xs text-slate-300 font-sans leading-relaxed">
+                    {alert.description || alert.message}
+                  </p>
+                </div>
+
+                {/* Key Parameters Grid */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono text-xs">
+                  {/* Vehicle Card */}
+                  <div className="bg-[#070c18] border border-slate-800 rounded-lg p-3 flex flex-col justify-between">
+                    <div className="flex items-center gap-1.5 text-slate-400 text-[10px] uppercase font-semibold mb-1">
+                      <Car size={13} className="text-cyan-400" />
+                      <span>Target Vehicle Telemetry</span>
+                    </div>
+                    {alert.vehiclePlate || alert.plate ? (
+                      <div>
+                        <div className="inline-flex items-center rounded-md border border-slate-600 bg-slate-950 text-xs font-bold text-white px-2 py-0.5 mb-1">
+                          <span className="bg-cyan-600 text-slate-950 text-[9px] px-1 py-0.5 mr-1.5 rounded-xs font-black">IND</span>
+                          {alert.vehiclePlate || alert.plate}
+                        </div>
+                        <div className="text-[10px] text-slate-500">ID: {alert.vehicleId || 'Correlated Target'}</div>
+                      </div>
+                    ) : (
+                      <div className="text-slate-500 text-xs italic py-1">
+                        Non-vehicular / Camera Grid Incident
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Camera Sensor Card */}
+                  <div className="bg-[#070c18] border border-slate-800 rounded-lg p-3 flex flex-col justify-between">
+                    <div className="flex items-center gap-1.5 text-slate-400 text-[10px] uppercase font-semibold mb-1">
+                      <Video size={13} className="text-amber-400" />
+                      <span>Optical Sensor Node</span>
+                    </div>
+                    <div>
+                      <div className="text-xs font-bold text-white">
+                        {alert.cameraId || 'Unspecified'}
+                      </div>
+                      <div className="text-[11px] text-slate-400 truncate">
+                        {alert.cameraName || 'Surveillance Node'}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Location & GIS Coordinates */}
+                  <div className="bg-[#070c18] border border-slate-800 rounded-lg p-3 flex flex-col justify-between">
+                    <div className="flex items-center gap-1.5 text-slate-400 text-[10px] uppercase font-semibold mb-1">
+                      <MapPin size={13} className="text-rose-400" />
+                      <span>GIS Geo-Location</span>
+                    </div>
+                    <div>
+                      <div className="text-xs font-bold text-slate-200">
+                        {alert.location || 'Mumbai MMR Grid'}
+                      </div>
+                      {alert.coords && (
+                        <div className="text-[10px] text-cyan-400 mt-0.5">
+                          {alert.coords.lat.toFixed(4)}° N, {alert.coords.lng.toFixed(4)}° E
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Speed Log */}
+                  <div className="bg-[#070c18] border border-slate-800 rounded-lg p-3 flex flex-col justify-between">
+                    <div className="flex items-center gap-1.5 text-slate-400 text-[10px] uppercase font-semibold mb-1">
+                      <Gauge size={13} className="text-emerald-400" />
+                      <span>Speed Telemetry</span>
+                    </div>
+                    <div>
+                      <div className="text-xs font-bold text-slate-200">
+                        {alert.speed ? `${alert.speed} km/h` : 'N/A (Stationary/Flow Node)'}
+                      </div>
+                      <div className="text-[10px] text-slate-500">
+                        Sensor Status: Calibrated
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Quick Vehicle Navigation Actions */}
+                {(alert.vehiclePlate || alert.plate) && (
+                  <div className="bg-[#070c18] border border-cyan-500/30 rounded-lg p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                    <div>
+                      <span className="text-xs font-bold text-cyan-300 font-mono uppercase tracking-wider flex items-center gap-1.5">
+                        <Navigation size={12} />
+                        Vehicle Intelligence
+                      </span>
+                      <p className="text-[11px] text-slate-400 font-sans mt-0.5">
+                        Inspect ANPR registry profile or replay corridor trajectory
+                      </p>
+                    </div>
+
+                    <div className="flex items-center gap-2 font-mono text-xs">
+                      <button
+                        type="button"
+                        onClick={handleViewVehicle}
+                        className="px-3 py-1.5 rounded-lg bg-cyan-600/20 hover:bg-cyan-600/30 text-cyan-300 border border-cyan-500/40 transition-colors cursor-pointer font-bold flex items-center gap-1.5"
+                      >
+                        <Car size={12} />
+                        <span>View Vehicle</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={handleViewTrajectory}
+                        className="px-3 py-1.5 rounded-lg bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-bold transition-all cursor-pointer flex items-center gap-1.5"
+                      >
+                        <Navigation size={12} />
+                        <span>View Trajectory</span>
+                        <ChevronRight size={12} />
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
         </div>
 
-        {/* Modal Footer Controls */}
-        <div className="p-4 sm:p-5 bg-[#070c18] border-t border-slate-800 flex flex-wrap items-center justify-between gap-3 font-mono text-xs">
+        {/* ── 5. Modal Footer Controls ── */}
+        <div className="p-4 sm:p-5 bg-[#070c18] border-t border-slate-800 flex flex-wrap items-center justify-between gap-3 font-mono text-xs shrink-0">
           {/* Status update actions */}
           <div className="flex items-center gap-2">
             {statusLower === 'active' && onStatusChange && (
